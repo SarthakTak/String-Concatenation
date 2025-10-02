@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <string.h>
+
+// Manual concatenation
+void concatManual(char str1[], char str2[]) {
+    int i = strlen(str1), j = 0;
+    while (str2[j] != '\0') {
+        str1[i] = str2[j];
+        i++;
+        j++;
+    }
+    str1[i] = '\0'; // null terminate
+}
+
+int main() {
+    char str1[200], str2[100], copy1[200], copy2[200];
+
+    printf("Enter first string: ");
+    scanf("%s", str1);
+    printf("Enter second string: ");
+    scanf("%s", str2);
+
+    // Copies for safe testing
+    strcpy(copy1, str1);
+    strcpy(copy2, str1);
+
+    // Using strcat
+    strcat(copy1, str2);
+    printf("Using strcat: %s\n", copy1);
+
+    // Using manual concatenation
+    concatManual(copy2, str2);
+    printf("Using manual function: %s\n", copy2);
+
+    return 0;
+}
